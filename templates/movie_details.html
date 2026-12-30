@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>{{ movie['title'] }} | MoVault</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <h2 class="logo">MoVault<span>.</span></h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#movies">Explore</a>
+        </div>
+
+    </nav>
+
+
+    <section class="detail-container">
+
+        <a href="/" class="back-link">
+            ← Back to Movies
+        </a>
+
+        <div class="detail-card">
+
+            <p class="tagline">
+                MOVIE DETAILS
+            </p>
+
+            <h1>{{ movie['title'] }}</h1>
+
+            <p class="detail-meta">
+                {{ movie['genre'] }} |
+                {{ movie['year'] }}
+            </p>
+
+            <h3>
+                ⭐ {{ movie['rating'] }}/10
+            </h3>
+
+            <p class="detail-description">
+                {{ movie['description'] }}
+            </p>
+
+        </div>
+
+
+        <div class="review-section">
+
+            <h2>Movie Reviews</h2>
+
+            {% for review in reviews %}
+
+            <div class="review-card">
+
+                <h3>{{ review['username'] }}</h3>
+
+                <p>⭐ {{ review['rating'] }}/5</p>
+
+                <p>{{ review['review'] }}</p>
+
+            </div>
+
+            {% else %}
+
+            <p>No reviews yet. Be the first to review!</p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="review-form">
+
+            <h2>Write a Review</h2>
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Your name"
+                    required
+                >
+
+                <select name="rating" required>
+
+                    <option value="">Select Rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Average</option>
+                    <option value="1">1 - Poor</option>
+
+                </select>
+
+                <textarea
+                    name="review"
+                    placeholder="Write your review..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Submit Review
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+</html>
